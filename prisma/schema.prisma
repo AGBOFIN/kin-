@@ -1,0 +1,105 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  USER
+  ADMIN
+}
+
+model User {
+  id           String   @id @default(cuid())
+  name         String?
+  email        String   @unique
+  passwordHash String
+  role         Role     @default(USER)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  @@map("users")
+}
+
+model ClinicConfig {
+  id                  String   @id @default(cuid())
+  clinicName          String
+  practitionerName    String
+  practitionerBio     String
+  qualification       String
+  trainingInstitution String
+  profileImageUrl     String?
+  heroTitle           String
+  heroSubtitle        String
+  yearsExperience     Int
+  phone               String
+  email               String
+  address             String
+  openingHours        String
+  facebookUrl         String?
+  instagramUrl        String?
+  whatsappUrl         String?
+  createdAt           DateTime @default(now())
+  updatedAt           DateTime @updatedAt
+
+  @@map("clinic_configs")
+}
+
+model Service {
+  id           String   @id @default(cuid())
+  title        String
+  description  String
+  imageUrl     String?
+  displayOrder Int      @default(0)
+  isPublished  Boolean  @default(false)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  @@index([isPublished, displayOrder])
+  @@map("services")
+}
+
+model Testimony {
+  id          String   @id @default(cuid())
+  patientName String
+  rating      Int
+  comment     String
+  avatarUrl   String?
+  isPublished Boolean  @default(false)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([isPublished])
+  @@map("testimonies")
+}
+
+model Appointment {
+  id            String    @id @default(cuid())
+  fullName      String
+  email         String
+  phone         String
+  message       String?
+  requestedDate DateTime?
+  status        String    @default("PENDING")
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  @@index([status])
+  @@map("appointments")
+}
+
+model Gallery {
+  id           String   @id @default(cuid())
+  imageUrl     String
+  caption      String?
+  displayOrder Int      @default(0)
+  isPublished  Boolean  @default(false)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  @@index([isPublished, displayOrder])
+  @@map("gallery")
+}
