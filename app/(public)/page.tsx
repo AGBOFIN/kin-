@@ -17,7 +17,17 @@ export default async function HomePage() {
     getGallery(),
   ]);
 
-  if (!config) return <div>Chargement...</div>;
+  // Provide default values if config is missing to prevent blocking
+  const defaultConfig = {
+    heroTitle: "RehabConnect",
+    heroSubtitle: "Cabinet de kinésithérapie professionnel",
+    practitionerName: "Votre Praticien",
+    practitionerBio: "Bienvenue dans notre cabinet de kinésithérapie. Nous sommes dédiés à votre rétablissement et à votre bien-être.",
+    qualification: "Kinésithérapeute",
+    trainingInstitution: "Formation professionnelle",
+  };
+
+  const safeConfig = config || defaultConfig;
 
   return (
     <div className="flex flex-col">
@@ -32,8 +42,8 @@ export default async function HomePage() {
         />
         <div className="container relative z-10">
           <HeroAnimated className="mx-auto max-w-3xl text-center">
-            <h1 className="mb-6 text-4xl font-bold tracking-tight md:text-6xl">{config.heroTitle}</h1>
-            <p className="mb-8 text-lg text-muted-foreground md:text-xl">{config.heroSubtitle}</p>
+            <h1 className="mb-6 text-4xl font-bold tracking-tight md:text-6xl">{safeConfig.heroTitle}</h1>
+            <p className="mb-8 text-lg text-muted-foreground md:text-xl">{safeConfig.heroSubtitle}</p>
             <Link href="/contact">
               <Button size="lg" className="rounded-full">
                 <Calendar className="mr-2 h-5 w-5" />
@@ -50,20 +60,20 @@ export default async function HomePage() {
           <div className="grid gap-12 md:grid-cols-2">
             <AnimatedSection x={-20}>
               <div className="relative aspect-square overflow-hidden rounded-2xl">
-                <Image 
+                <Image
                   src="https://res.cloudinary.com/g36grm5h/image/upload/f_auto,q_auto/WhatsApp_Image_2026-07-20_at_17.58.18_q0sxfa"
-                  alt={config.practitionerName}
+                  alt={safeConfig.practitionerName}
                   fill
                   className="object-cover"
                 />
               </div>
             </AnimatedSection>
             <AnimatedSection x={20} className="flex flex-col justify-center">
-              <h2 className="mb-4 text-3xl font-bold md:text-4xl">À Propos de {config.practitionerName}</h2>
-              <p className="mb-4 text-lg text-muted-foreground">{config.practitionerBio}</p>
+              <h2 className="mb-4 text-3xl font-bold md:text-4xl">À Propos de {safeConfig.practitionerName}</h2>
+              <p className="mb-4 text-lg text-muted-foreground">{safeConfig.practitionerBio}</p>
               <div className="space-y-2">
-                <p className="font-semibold">{config.qualification}</p>
-                <p className="text-muted-foreground">{config.trainingInstitution}</p>
+                <p className="font-semibold">{safeConfig.qualification}</p>
+                <p className="text-muted-foreground">{safeConfig.trainingInstitution}</p>
               </div>
             </AnimatedSection>
           </div>
